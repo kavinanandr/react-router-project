@@ -10,7 +10,7 @@ import {
   RouterProvider,
 } from "react-router";
 import About from "./components/About/About.jsx";
-import Github from "./components/Github/Github.jsx";
+import Github, { githubInfoLoader } from "./components/Github/Github.jsx";
 import User from "./components/User/User.jsx";
 
 const router = createBrowserRouter(
@@ -18,7 +18,7 @@ const router = createBrowserRouter(
     <Route path="/" element={<Layout />}>
       <Route path="" element={<Home />}></Route>
       <Route path="about" element={<About />} />
-      <Route path="github" element={<Github />} />
+      <Route loader={githubInfoLoader} path="github" element={<Github />} />
       <Route path="user" element={<User />}>
         <Route path=":userid" element={<User />} />
       </Route>

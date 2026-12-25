@@ -1,20 +1,17 @@
-import { useEffect, useState } from "react";
+import { useLoaderData } from "react-router";
 
 export default function Github() {
-  const [data, setData] = useState([]);
+  const data = useLoaderData();
 
-  useEffect(() => {
-    fetch("https://api.github.com/users/kavinanandr")
-      .then((res) => res.json())
-      .then((res) => {
-        console.log(res);
-        setData(res);
-      });
-  }, []);
   return (
     <div className="m-4 bg-gray-600 p-4 text-center text-3xl text-white">
       Github followers: {data.followers}
-      <img src={data.avatar_url} width="300"></img>
+      <img src={data.avatar_url} width="300" alt="github profile image"></img>
     </div>
   );
 }
+
+export const githubInfoLoader = async () => {
+  const res = await fetch("https://api.github.com/users/kavinanandr");
+  return res.json();
+};
