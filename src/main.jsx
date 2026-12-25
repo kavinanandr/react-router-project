@@ -22,6 +22,7 @@ const router = createBrowserRouter(
       <Route path="user" element={<User />}>
         <Route path=":userid" element={<User />} />
       </Route>
+      <Route path="*" element={<h1>Not found</h1>} />
     </Route>,
   ),
 );
